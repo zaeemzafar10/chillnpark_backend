@@ -1,0 +1,3 @@
+# Ensure client IP is forwarded to Node app
+SetEnvIf X-Forwarded-For "^.*\..*\..*\..*" forwarded
+RequestHeader append X-Forwarded-For %{REMOTE_ADDR}s env=forwarded
